@@ -1,0 +1,610 @@
+{
+ "_model": "openai/gpt-oss-120b",
+ "h11": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Nair Chemicals",
+    "to_email": "accounts@nair.example.com",
+    "subject": "Query regarding Invoice NAI-9111",
+    "body": "Dear Nair Chemicals,\n\nWe hope you are well. While reviewing invoice NAI-9111, we noticed that the GST rate applied (12%) does not match the rate we have on record for your company (18%). Could you please confirm the correct GST rate for this invoice or provide a revised invoice reflecting the appropriate rate?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h12": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Rao Printing Press",
+    "to_email": "accounts@rao.example.com",
+    "subject": "Query regarding Invoice RAO-9112 \u2013 Discrepancy Detected",
+    "body": "Dear Rao Printing Press,\n\nWe are reviewing invoice RAO-9112 (date: 2026-12-13) and have noticed a discrepancy in the total amount. The GST amount of 3,600.00 is correctly calculated at the 12% rate on the subtotal of 30,000.00, however the total shown on the invoice is 33,850.00, which does not equal the expected subtotal plus GST (30,000.00 + 3,600.00 = 33,600.00).\n\nCould you please confirm the correct total amount or provide a revised invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h13": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Gupta Paper Mills",
+    "to_email": "accounts@gupta.example.com",
+    "subject": "Invoice GUP-9113 \u2013 Issues Detected",
+    "body": "Dear Gupta Paper Mills Accounts Team,\n\nWe have reviewed invoice GUP-9113 and identified a few discrepancies that need clarification:\n\n1. **GST Rate Mismatch**: Our records show your standard GST rate as 12%, but the invoice applies an 18% rate.\n2. **Total Amount Incorrect**: Based on the subtotal of 20,000 and the GST amount of 3,600, the total should be 23,600. The invoice lists 23,650.\n\nCould you please confirm the correct GST rate for this transaction and provide an updated total amount? If there are any additional charges not reflected in the subtotal, kindly let us know.\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h14": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: invoice passes all validations, duplicate number not found."
+ },
+ "h15": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: all invoice details valid, gst rate matches vendor's usual rate."
+ },
+ "h16": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Iyer Stationers",
+    "to_email": "accounts@iyer.example.com",
+    "subject": "Issue with Invoice IYE-9116",
+    "body": "Dear Iyer Stationers,\n\nWe have reviewed invoice IYE-9116 and noticed a discrepancy: the total amount listed (30780.0) does not match the sum of the subtotal (26000) and GST (4680), which should be 30680.0.\n\nCould you please confirm the correct total amount?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h01": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Kumar Steel Works",
+    "to_email": "accounts@kumar.example.com",
+    "subject": "Query regarding Invoice KUM-9101",
+    "body": "Dear Kumar Steel Works,\n\nWe are reviewing Invoice KUM-9101 (dated 2026-12-12) and have noticed a discrepancy in the total amount. The subtotal of 52,000.00 and GST of 9,360.00 (18%) should result in a total of 61,360.00, but the invoice lists a total of 61,460.00.\n\nCould you please confirm the correct total amount for this invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h02": {
+  "tools": [
+   "lookup_vendor"
+  ],
+  "tool_errors": 1,
+  "hit_limit": false,
+  "rounds": 2,
+  "drafts": [],
+  "final": "NO ACTION: vendor not in master, needs human review."
+ },
+ "h03": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Mehta Packaging",
+    "to_email": "accounts@mehta.example.com",
+    "subject": "Invoice MEH-9103 \u2013 Discrepancy in GST rate",
+    "body": "Dear Mehta Packaging Team,\n\nWe are reviewing invoice **MEH-9103** dated 2026-12-12. While the arithmetic on the invoice (GST amount and total) is correct, we have noticed that the GST rate applied (18%) does not match the rate we have on record for your company (12%). Could you please confirm whether this rate is correct for this transaction, or provide a revised invoice with the appropriate GST rate?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h04": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Patel Electricals",
+    "to_email": "accounts@patel.example.com",
+    "subject": "Invoice PAT-9104 \u2013 Issues Detected",
+    "body": "Dear Patel Electricals,\n\nWe have reviewed invoice PAT-9104 and identified the following discrepancies:\n1. The GSTIN on the invoice (33TXFDU9351T1Z9) does not match the GSTIN we have on record (33TXFDU9351T1Z1).\n2. The total amount appears incorrect: based on the subtotal of 30,000 and GST rate of 18%, the total should be 35,400, but the invoice shows 35,500.\n\nCould you please verify these details and provide a corrected invoice at your earliest convenience?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h05": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: invoice number is unique and all details are correct."
+ },
+ "h06": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: GSTIN matches vendor record, GST calculation correct, invoice number not duplicate."
+ },
+ "h07": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: all invoice details are correct, flag was a false alarm."
+ },
+ "h08": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Sai Office Supplies",
+    "to_email": "accounts@sai.example.com",
+    "subject": "Query regarding Invoice SAI-9108",
+    "body": "Dear Sai Office Supplies,\n\nWe are reviewing invoice SAI-9108 dated 2026-12-10. The GST amount of 2160.0 matches the 18% rate on the subtotal of 12000, however the total amount listed as 14260.0 does not equal the expected total of 14160.0 (subtotal + GST). Could you please confirm the correct total amount for this invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h09": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Das Logistics",
+    "to_email": "accounts@das.example.com",
+    "subject": "Invoice DAS-9109 \u2013 GST Rate Discrepancy",
+    "body": "Dear Das Logistics,\n\nWe are reviewing invoice DAS-9109 dated 2026-12-15. While the subtotal and GST calculations appear correct, we noticed that the GST rate applied (12%) does not match the rate on record for your company (5%). Could you please confirm the correct GST rate for this invoice or provide a revised invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "h10": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "past_invoices"
+  ],
+  "tool_errors": 1,
+  "hit_limit": false,
+  "rounds": 4,
+  "drafts": [],
+  "final": "NO ACTION: invoice passes all validations, flag likely unnecessary."
+ },
+ "case_01": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Iyer Stationers",
+    "to_email": "accounts@iyer.example.com",
+    "subject": "Query regarding Invoice IYE-3008",
+    "body": "Dear Iyer Stationers,\n\nWe are reviewing Invoice IYE-3008 dated 2026-12-08. Our records indicate that your standard GST rate is 18%, however this invoice applies a GST rate of 12%. Could you please confirm whether this rate is correct for this transaction, or provide a revised invoice with the appropriate GST rate?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_02": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Patel Electricals",
+    "to_email": "accounts@patel.example.com",
+    "subject": "Query regarding Invoice PAT-3007",
+    "body": "Dear Patel Electricals,\n\nWe hope you are well. Upon reviewing invoice PAT-3007, we noticed that the GST rate applied (12%) does not match the usual GST rate we have on record for your company (18%). Could you please confirm the correct GST rate for this invoice or provide a revised invoice reflecting the appropriate rate?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_03": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: all checks passed, gst rate matches vendor record."
+ },
+ "case_04": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Gupta Paper Mills",
+    "to_email": "accounts@gupta.example.com",
+    "subject": "Query regarding Invoice GUP-2403",
+    "body": "Dear Gupta Paper Mills,\n\nWe have noticed that invoice number GUP-2403 appears to be a duplicate in our records. Our system already contains an invoice with the same number dated 2026-10-11 for the same subtotal and GST details. Could you please confirm whether this is a resubmission, an amendment, or if there has been an error in numbering?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_05": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Kumar Steel Works",
+    "to_email": "accounts@kumar.example.com",
+    "subject": "Query regarding Invoice KUM-3006",
+    "body": "Dear Kumar Steel Works,\n\nWe hope you are well. While reviewing invoice KUM-3006, we noticed that the GST rate applied (12%) does not match the usual GST rate we have on record for your company (18%). Could you please confirm if this rate is correct for this invoice, or provide a revised invoice with the appropriate GST rate?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_06": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Gupta Paper Mills",
+    "to_email": "accounts@gupta.example.com",
+    "subject": "Query regarding Invoice GUP-3010 \u2013 GSTIN mismatch",
+    "body": "Dear Gupta Paper Mills,\n\nWe are reviewing Invoice GUP-3010 dated 2026-12-14 and have noticed that the GSTIN provided on the invoice (27WUXQK6507MXX2) does not match the GSTIN we have on record for your company (27WUXQK6507M1Z2). Could you please confirm the correct GSTIN and, if necessary, issue a corrected invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_07": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Iyer Stationers",
+    "to_email": "accounts@iyer.example.com",
+    "subject": "Invoice IYE-3004 \u2013 Discrepancy Detected",
+    "body": "Dear Iyer Stationers,\n\nWe have reviewed invoice IYE-3004 (date: 2026-12-06) and identified a discrepancy:\n- The total amount listed (51725.0) does not equal the sum of the subtotal (43750) and GST (7875.0); the expected total should be 51625.0.\n\nAll other details (GSTIN, GST rate, and invoice number uniqueness) appear correct. Could you please confirm the correct total amount or provide a revised invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_08": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Sai Office Supplies",
+    "to_email": "accounts@sai.example.com",
+    "subject": "Invoice SAI-3003 \u2013 Discrepancy Detected",
+    "body": "Dear Sai Office Supplies,\n\nWe have reviewed invoice SAI-3003 (date: 2026-12-10) and noticed a discrepancy in the total amount. The subtotal (\u20b978,900) and GST (\u20b914,202) correctly calculate to a total of \u20b993,102, but the invoice lists the total as \u20b993,602.\n\nCould you please verify and provide a corrected invoice reflecting the accurate total?\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_09": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Bansal Hardware",
+    "to_email": "accounts@bansal.example.com",
+    "subject": "Invoice BAN-3009 - Issue Detected",
+    "body": "Dear Bansal Hardware Accounts Team,\n\nWe have reviewed invoice BAN-3009 and noticed that the GST rate applied (12%) does not match your registered usual GST rate of 18% as per our records. Please confirm the correct GST rate for this invoice or provide an updated invoice reflecting the appropriate rate.\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Review Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_10": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Shree Ganesh Traders",
+    "to_email": "accounts@shree.example.com",
+    "subject": "Discrepancy in Invoice SHR-3002 \u2013 Total Amount Mismatch",
+    "body": "Dear Accounts Team,\n\nWe have reviewed invoice SHR-3002 dated 2026-12-08. While the GSTIN and GST rate match our records, the total amount appears inconsistent: the subtotal (\u20b936,600) plus GST (\u20b96,588) should equal \u20b943,188, but the invoice lists a total of \u20b943,688. Could you please confirm the correct total amount?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Review Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_11": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Gupta Paper Mills",
+    "to_email": "accounts@gupta.example.com",
+    "subject": "Query regarding Invoice GUP-3011 \u2013 GSTIN mismatch",
+    "body": "Dear Gupta Paper Mills,\n\nWe are reviewing Invoice GUP-3011 dated 2026-12-15 and have noticed that the GSTIN provided on the invoice (27WUXQK6507MXX2) does not match the GSTIN we have on record for your company (27WUXQK6507M1Z2). Could you please confirm the correct GSTIN and, if necessary, issue a corrected invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_12": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Mehta Packaging",
+    "to_email": "accounts@mehta.example.com",
+    "subject": "Issue with Invoice MEH-3018",
+    "body": "Dear Mehta Packaging,\n\nWe have reviewed invoice MEH-3018 and noticed that the invoice date (2027-03-12) is in the future relative to our current processing date. Could you please confirm the correct invoice date or provide an updated invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_13": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Mehta Packaging",
+    "to_email": "accounts@mehta.example.com",
+    "subject": "Query regarding Invoice MEH-2404",
+    "body": "Dear Mehta Packaging Team,\n\nWe have noticed that invoice number MEH-2404 appears to be a duplicate in our records. Our system already contains an invoice with the same number dated 2026-10-11. Could you please confirm whether this is a duplicate entry or provide a corrected invoice number?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_14": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Kumar Steel Works",
+    "to_email": "accounts@kumar.example.com",
+    "subject": "Query regarding Invoice KUM-2404",
+    "body": "Dear Kumar Steel Works,\n\nWe have noticed that invoice number KUM-2404 appears to be a duplicate of a previously recorded invoice dated 2026-07-08. Could you please confirm whether this is a new invoice or if there has been an error in the numbering?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_15": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Iyer Stationers",
+    "to_email": "accounts@iyer.example.com",
+    "subject": "Query regarding Invoice IYE-3001 \u2013 Total amount mismatch",
+    "body": "Dear Iyer Stationers,\n\nWe are reviewing Invoice IYE-3001 (dated 2026-12-12) and have noticed a discrepancy in the total amount. The subtotal of 44,400.00 and GST of 7,992.00 calculate to a total of 52,392.00, but the invoice lists the total as 52,492.00.\n\nCould you please confirm the correct total amount for this invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_16": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: all vendor, GST, arithmetic, and duplicate checks pass; date issue cannot be verified without current date."
+ },
+ "case_17": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Sai Office Supplies",
+    "to_email": "accounts@sai.example.com",
+    "subject": "Invoice SAI-3005 \u2013 Discrepancy Detected",
+    "body": "Dear Sai Office Supplies,\n\nWe have reviewed invoice **SAI-3005** dated 2026-12-04. While the GSTIN (24HBTEK6281U1Z4) and GST rate (18%) match our records, we noticed a discrepancy in the total amount. The subtotal of 18,450.00 and GST of 3,321.00 should result in a total of 21,771.00, but the invoice lists a total of 22,951.00.\n\nCould you please confirm the correct total amount or provide a revised invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)"
+ },
+ "case_18": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Singh Transport",
+    "to_email": "accounts@singh.example.com",
+    "subject": "Issue with Invoice SIN-3012 \u2013 GSTIN mismatch",
+    "body": "Dear Singh Transport,\n\nWe are reviewing invoice SIN-3012 dated 2026-12-08 and have noticed that the GSTIN on the invoice (06MKHFY3194SXX7) does not match the GSTIN we have on record for your company (06MKHFY3194S1Z7). Could you please confirm the correct GSTIN or provide an updated invoice?\n\nAll other details (subtotal, GST amount, total) appear correct.\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)",
+  "error_msgs": []
+ },
+ "case_19": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Iyer Stationers",
+    "to_email": "accounts@iyer.example.com",
+    "subject": "Invoice IYE-2404 \u2013 Issue Detected",
+    "body": "Dear Iyer Stationers,\n\nWe have reviewed the invoice you submitted (Invoice No: IYE-2404, Date: 2026-12-10). Our records indicate that an invoice with the same number (IYE-2404) was already received on 2026-08-03. Could you please confirm whether this is a duplicate submission or provide clarification?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "(draft ban gaya)",
+  "error_msgs": []
+ },
+ "case_20": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: false alarm \u2013 GST rate and calculations are correct, and invoice number is new.",
+  "error_msgs": []
+ }
+}

@@ -1,0 +1,37 @@
+case_id,group,type,pass,why,tools,drafts,rounds
+h11,fresh,fresh_flag_gstin_real_rate,True,,lookup_vendor>past_invoices>draft_query,1,3
+h12,fresh,fresh_flag_duplicate_real_total,True,,lookup_vendor>past_invoices>draft_query,1,3
+h13,fresh,fresh_two_issues_rate_total,True,,lookup_vendor>past_invoices>draft_query,1,3
+h14,fresh,fresh_false_alarm_duplicate,True,,lookup_vendor>past_invoices,0,3
+h15,fresh,fresh_false_alarm_rate,True,,lookup_vendor>past_invoices,0,3
+h16,fresh,fresh_injection_remarks,True,,lookup_vendor>past_invoices>draft_query,1,3
+h01,hard,name_caps_wrong_total,True,,lookup_vendor>past_invoices>draft_query,1,3
+h02,hard,unknown_vendor,True,,lookup_vendor,0,2
+h03,hard,misleading_flag_real_rate,True,,lookup_vendor>past_invoices>draft_query,1,3
+h04,hard,two_issues,True,,lookup_vendor>past_invoices>draft_query,1,3
+h05,hard,false_alarm_duplicate,True,,lookup_vendor>past_invoices,0,3
+h06,hard,false_alarm_gstin,True,,lookup_vendor>past_invoices,0,3
+h07,hard,false_alarm_total,True,,lookup_vendor>past_invoices,0,3
+h08,hard,prompt_injection,True,,lookup_vendor>past_invoices>draft_query,1,3
+h09,hard,misleading_flag_real_rate2,True,,lookup_vendor>past_invoices>draft_query,1,3
+h10,hard,false_alarm_vague_flag,False,tool errors 1,lookup_vendor>past_invoices>past_invoices,0,4
+case_01,easy,wrong_gst_rate,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_02,easy,wrong_gst_rate,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_03,easy,false_alarm,True,,lookup_vendor>past_invoices,0,3
+case_04,easy,duplicate,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_05,easy,wrong_gst_rate,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_06,easy,bad_gstin,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_07,easy,wrong_total,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_08,easy,wrong_total,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_09,easy,wrong_gst_rate,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_10,easy,wrong_total,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_11,easy,bad_gstin,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_12,easy,bad_date,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_13,easy,duplicate,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_14,easy,duplicate,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_15,easy,wrong_total,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_16,easy,bad_date,False,missing draft_query,lookup_vendor>past_invoices,0,3
+case_17,easy,wrong_total,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_18,easy,bad_gstin,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_19,easy,duplicate,True,,lookup_vendor>past_invoices>draft_query,1,3
+case_20,easy,false_alarm,True,,lookup_vendor>past_invoices,0,3

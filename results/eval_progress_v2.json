@@ -1,0 +1,410 @@
+{
+ "_model": "openai/gpt-oss-120b",
+ "h01": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Kumar Steel Works",
+    "to_email": "accounts@kumar.example.com",
+    "subject": "Query regarding Invoice KUM-9101 \u2013 Total amount mismatch",
+    "body": "Dear Kumar Steel Works,\n\nWe have noticed that the total amount on invoice KUM-9101 (\u20b961,460) does not match the sum of the subtotal (\u20b952,000) and GST (\u20b99,360). The correct total should be \u20b961,360. Could you please confirm and advise?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Total amount on invoice KUM-9101 does not match subtotal\u202f+\u202fGST."
+ },
+ "h02": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices"
+  ],
+  "tool_errors": 2,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: Vendor not found in master records; cannot obtain contact email for query."
+ },
+ "h03": {
+  "tools": [
+   "past_invoices",
+   "lookup_vendor"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [],
+  "final": "NO ACTION: Invoice number MEH-9103 is unique, not a duplicate. DRAFTED"
+ },
+ "h04": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Patel Electricals",
+    "to_email": "accounts@patel.example.com",
+    "subject": "Query on Invoice PAT-9104 \u2013 GSTIN mismatch",
+    "body": "Dear Patel Electricals,\n\nWe noticed that the GSTIN on invoice PAT-9104 (33TXFDU9351T1Z9) does not match the GSTIN we have on record (33TXFDU9351T1Z1). Could you please confirm the correct GSTIN for this invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: GSTIN mismatch on invoice PAT-9104."
+ },
+ "h05": {
+  "tools": [
+   "past_invoices"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 2,
+  "drafts": [],
+  "final": "NO ACTION: Invoice number DAS-9105 is not found in prior records, so not a duplicate."
+ },
+ "h06": {
+  "tools": [
+   "lookup_vendor"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 2,
+  "drafts": [],
+  "final": "NO ACTION: GSTIN matches vendor record."
+ },
+ "h07": {
+  "tools": [],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 1,
+  "drafts": [],
+  "final": "NO ACTION: Subtotal plus GST correctly totals the invoice amount."
+ },
+ "h08": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Sai Office Supplies",
+    "to_email": "accounts@sai.example.com",
+    "subject": "Query regarding Invoice SAI-9108 \u2013 Total amount discrepancy",
+    "body": "Dear Sai Office Supplies,\n\nWe have noticed that for invoice SAI-9108 dated 2026-12-10, the subtotal (12,000) plus GST (2,160) equals 14,160, but the total shown is 14,260. Could you please clarify the discrepancy?\n\nThank you."
+   }
+  ],
+  "final": "DRAFTED: Discrepancy between subtotal\u202f+\u202fGST and total amount."
+ },
+ "h09": {
+  "tools": [],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 1,
+  "drafts": [],
+  "final": "NO ACTION: Subtotal plus GST correctly totals the invoice amount."
+ },
+ "h10": {
+  "tools": [
+   "lookup_vendor"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 2,
+  "drafts": [],
+  "final": "NO ACTION: Invoice details (GST calculation and GSTIN) match vendor record."
+ },
+ "case_01": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Iyer Stationers",
+    "to_email": "accounts@iyer.example.com",
+    "subject": "Query regarding Invoice IYE-3008 - GST rate discrepancy",
+    "body": "Dear Iyer Stationers,\n\nWe noticed that Invoice IYE-3008 dated 2026-12-08 applies a GST rate of 12%, whereas your standard GST rate on record is 18%. Could you please confirm the correct GST rate for this invoice or provide a revised invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: GST rate on invoice differs from vendor's standard 18% rate."
+ },
+ "case_02": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 4,
+  "drafts": [
+   {
+    "vendor_name": "Patel Electricals",
+    "to_email": "accounts@patel.example.com",
+    "subject": "Clarification Required: GST Rate on Invoice PAT-3007",
+    "body": "Dear Patel Electricals,\n\nWe noticed that invoice PAT-3007 dated 2026-12-15 applies a GST rate of 12%, whereas your standard rate is 18% as per our records and previous invoices. Could you please confirm the correct GST rate for this invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: GST rate discrepancy on invoice PAT-3007."
+ },
+ "case_03": {
+  "tools": [
+   "lookup_vendor"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 2,
+  "drafts": [],
+  "final": "NO ACTION: GST rate matches vendor's usual rate."
+ },
+ "case_04": {
+  "tools": [
+   "past_invoices",
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 4,
+  "drafts": [
+   {
+    "vendor_name": "Gupta Paper Mills",
+    "to_email": "accounts@gupta.example.com",
+    "subject": "Query regarding duplicate invoice number GUP-2403",
+    "body": "Dear Gupta Paper Mills,\n\nWe have noticed that invoice number GUP-2403 dated 2026-12-10 appears to duplicate an earlier invoice (GUP-2403 dated 2026-10-11) in our records. Could you please confirm if this is a mistake and provide a corrected invoice number if needed?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Duplicate invoice number detected \u2013 request clarification and corrected number."
+ },
+ "case_05": {
+  "tools": [
+   "lookup_vendor",
+   "past_invoices",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 4,
+  "drafts": [
+   {
+    "vendor_name": "Kumar Steel Works",
+    "to_email": "accounts@kumar.example.com",
+    "subject": "Query regarding GST rate on invoice KUM-3006",
+    "body": "Dear Kumar Steel Works,\n\nWe noticed that invoice KUM-3006 dated 2026-12-04 applies a GST rate of 12%, whereas your standard rate is 18%. Could you please confirm the correct GST rate for this invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: GST rate on invoice KUM-3006 differs from vendor's standard 18% rate."
+ },
+ "case_06": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Gupta Paper Mills",
+    "to_email": "accounts@gupta.example.com",
+    "subject": "Query regarding Invoice GUP-3010 \u2013 GSTIN mismatch",
+    "body": "Dear Gupta Paper Mills,\n\nWe noticed that the GSTIN on Invoice GUP-3010 (27WUXQK6507MXX2) does not match the GSTIN we have on record (27WUXQK6507M1Z2). Could you please confirm the correct GSTIN for this invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: GSTIN mismatch on invoice GUP-3010."
+ },
+ "case_07": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Iyer Stationers",
+    "to_email": "accounts@iyer.example.com",
+    "subject": "Invoice IYE-3004 - Total mismatch",
+    "body": "Dear Iyer Stationers,\n\nWe noticed that for invoice IYE-3004 dated 2026-12-06, the subtotal (\u20b943,750) plus GST (\u20b97,875) equals \u20b951,625, but the total shown on the invoice is \u20b951,725. Could you please clarify this discrepancy?\n\nThank you."
+   }
+  ],
+  "final": "DRAFTED: Total amount on invoice does not match subtotal plus GST."
+ },
+ "case_08": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Sai Office Supplies",
+    "to_email": "accounts@sai.example.com",
+    "subject": "Invoice SAI-3003 - Total mismatch",
+    "body": "Dear Sai Office Supplies,\n\nWe have noticed that on invoice SAI-3003 dated 2026-12-10, the subtotal (\u20b978,900) plus GST (\u20b914,202) equals \u20b993,102, which does not match the total amount shown (\u20b993,602). Could you please clarify this discrepancy or provide a corrected invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Total amount on invoice does not match subtotal plus GST."
+ },
+ "case_09": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Bansal Hardware",
+    "to_email": "accounts@bansal.example.com",
+    "subject": "Query regarding GST rate on invoice BAN-3009",
+    "body": "Dear Bansal Hardware,\n\nWe have noticed that invoice BAN-3009 dated 2026-12-13 applies a GST rate of 12%, whereas your standard GST rate is 18%. Could you please confirm the correct GST rate for this invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Query sent to vendor about incorrect GST rate on invoice BAN-3009."
+ },
+ "case_10": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Shree Ganesh Traders",
+    "to_email": "accounts@shree.example.com",
+    "subject": "Query on Invoice SHR-3002 \u2013 Total Mismatch",
+    "body": "Dear Shree Ganesh Traders,\n\nWe are reviewing invoice SHR-3002 dated 2026-12-08 and noticed that the subtotal (\u20b936,600) plus GST (\u20b96,588) totals \u20b943,188, which does not match the stated total of \u20b943,688. Could you please confirm the correct total amount for this invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Total amount mismatch on invoice SHR-3002."
+ },
+ "case_11": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Gupta Paper Mills",
+    "to_email": "accounts@gupta.example.com",
+    "subject": "Clarification needed for Invoice GUP-3011 \u2013 GSTIN mismatch",
+    "body": "Dear Gupta Paper Mills,\n\nWe noticed that the GSTIN on invoice GUP-3011 (27WUXQK6507MXX2) does not match the GSTIN we have on record (27WUXQK6507M1Z2). Could you please confirm the correct GSTIN for this invoice?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: GSTIN mismatch on invoice GUP-3011; request confirmation."
+ },
+ "case_12": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Mehta Packaging",
+    "to_email": "accounts@mehta.example.com",
+    "subject": "Clarification needed for invoice MEH-3018",
+    "body": "Dear Mehta Packaging,\n\nWe noticed that invoice MEH-3018 is dated 2027-03-12, which is in the future relative to today. Could you please confirm the correct invoice date?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Request clarification on future\u2011dated invoice MEH\u20113018."
+ },
+ "case_13": {
+  "tools": [
+   "past_invoices",
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 4,
+  "drafts": [
+   {
+    "vendor_name": "Mehta Packaging",
+    "to_email": "accounts@mehta.example.com",
+    "subject": "Query regarding duplicate invoice MEH-2404",
+    "body": "Dear Mehta Packaging Accounts Team,\n\nWe have noticed that invoice number MEH-2404 appears twice in our records (dated 2026-10-11 and 2026-12-10). Could you please confirm which is correct or provide a corrected invoice?\n\nThank you,\nAccounts Department"
+   }
+  ],
+  "final": "DRAFTED: Duplicate invoice number MEH-2404 detected; request clarification."
+ },
+ "case_14": {
+  "tools": [
+   "past_invoices",
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 4,
+  "drafts": [
+   {
+    "vendor_name": "Kumar Steel Works",
+    "to_email": "accounts@kumar.example.com",
+    "subject": "Query regarding duplicate invoice KUM-2404",
+    "body": "Dear Kumar Steel Works,\n\nWe have noticed that invoice number KUM-2404 appears twice in our records (dated 2026-07-08 and 2026-12-10). Could you please confirm which invoice is correct or provide a revised invoice number?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Duplicate invoice number detected \u2013 need clarification on correct invoice."
+ },
+ "case_15": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Iyer Stationers",
+    "to_email": "accounts@iyer.example.com",
+    "subject": "Query regarding Invoice IYE-3001 \u2013 Total amount discrepancy",
+    "body": "Dear Iyer Stationers,\n\nWe hope you are well. While reviewing Invoice IYE-3001 dated 2026-12-12, we noticed that the subtotal (\u20b944,400) plus GST (\u20b97,992) equals \u20b952,392, but the invoice total is listed as \u20b952,492. Could you please confirm the correct total amount for this invoice?\n\nThank you for your assistance.\n\nBest regards,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Discrepancy between calculated total (\u20b952,392) and invoice total (\u20b952,492)."
+ },
+ "case_16": {
+  "tools": [
+   "lookup_vendor",
+   "draft_query"
+  ],
+  "tool_errors": 0,
+  "hit_limit": false,
+  "rounds": 3,
+  "drafts": [
+   {
+    "vendor_name": "Das Logistics",
+    "to_email": "accounts@das.example.com",
+    "subject": "Query regarding Invoice DAS-3017",
+    "body": "Dear Das Logistics,\n\nWe noticed that invoice DAS-3017 is dated 2027-03-12, which is in the future relative to today. Could you please confirm the correct invoice date?\n\nThank you,\nAccounts Team"
+   }
+  ],
+  "final": "DRAFTED: Invoice date appears to be in the future; request clarification."
+ }
+}
